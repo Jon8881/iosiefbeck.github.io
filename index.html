@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Иосиф Бекк - Tech Specialist &amp; AI Expert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      :root {
+        --primary: #9d4edd;
+        --secondary: #00d9ff;
+        --accent: #ff006e;
+        --background: #0a0e27;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --text: #ffffff;
+        --text-secondary: #e0e0e0;
+        --accent-text: #00d9ff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background: var(--background);
+        color: var(--text);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Poppins', sans-serif;
+        letter-spacing: -0.02em;
+      }
+
+      /* Navbar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 1.5rem 5%;
+        background: rgba(10, 14, 39, 0.8);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+
+      .navbar.scrolled {
+        padding: 1rem 5%;
+        background: rgba(10, 14, 39, 0.95);
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: 0.05em;
+      }
+
+      .nav-menu {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-menu a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-menu a:hover {
+        color: var(--secondary);
+      }
+
+      .nav-menu a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--secondary);
+        transition: width 0.3s ease;
+      }
+
+      .nav-menu a:hover::after {
+        width: 100%;
+      }
+
+      .cta-btn {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        padding: 0.7rem 1.8rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(157, 74, 237, 0.3);
+      }
+
+      .cta-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(157, 74, 237, 0.5);
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #0a0e27 0%, #1a0f3a 50%, #0a0e27 100%);
+      }
+
+      .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.3;
+        z-index: 0;
+      }
+
+      .hero-circle {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        animation: float 20s infinite ease-in-out;
+      }
+
+      .circle-1 {
+        width: 400px;
+        height: 400px;
+        background: var(--primary);
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      .circle-2 {
+        width: 300px;
+        height: 300px;
+        background: var(--secondary);
+        bottom: 20%;
+        right: 15%;
+        animation-delay: 5s;
+      }
+
+      .circle-3 {
+        width: 200px;
+        height: 200px;
+        background: var(--accent);
+        top: 50%;
+        right: 30%;
+        animation-delay: 10s;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        33% { transform: translate(30px, -30px) scale(1.1); }
+        66% { transform: translate(-20px, 20px) scale(0.9); }
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 0 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      .hero-main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4rem;
+        max-width: 1200px;
+        width: 100%;
+      }
+
+      .hero-text {
+        flex: 1;
+        text-align: left;
+      }
+
+      .hero-photo-container {
+        flex: 0 0 350px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        animation: fadeInUp 1s ease 0.8s both;
+      }
+
+      .hero-photo {
+        width: 350px;
+        height: 350px;
+        border-radius: 20px;
+        object-fit: cover;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border: 3px solid transparent;
+        background-clip: padding-box;
+        position: relative;
+        box-shadow: 0 0 40px rgba(157, 74, 237, 0.6),
+                    0 0 80px rgba(0, 217, 255, 0.4);
+        animation: photoGlow 3s ease-in-out infinite;
+      }
+
+      .hero-photo-wrapper {
+        position: relative;
+        padding: 4px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+        transform: rotate(-2deg);
+        transition: transform 0.3s ease;
+      }
+
+      .hero-photo-wrapper:hover {
+        transform: rotate(0deg) scale(1.05);
+      }
+
+      .photo-subtitle {
+        font-size: 1rem;
+        color: var(--accent-text);
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      @keyframes photoGlow {
+        0%, 100% {
+          box-shadow: 0 0 40px rgba(157, 74, 237, 0.6),
+                      0 0 80px rgba(0, 217, 255, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 60px rgba(157, 74, 237, 0.8),
+                      0 0 100px rgba(0, 217, 255, 0.6);
+        }
+      }
+
+      .hero-title {
+        font-size: clamp(3rem, 8vw, 7rem);
+        font-weight: 900;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #ffffff 0%, var(--secondary) 50%, var(--primary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.03em;
+        animation: fadeInUp 1s ease;
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1.2rem, 3vw, 2rem);
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        animation: fadeInUp 1s ease 0.2s both;
+      }
+
+      .hero-tagline {
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        color: var(--accent-text);
+        margin-bottom: 3rem;
+        font-weight: 400;
+        animation: fadeInUp 1s ease 0.4s both;
+      }
+
+      .hero-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        padding: 1.2rem 3rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(157, 74, 237, 0.4);
+        animation: fadeInUp 1s ease 0.6s both;
+        letter-spacing: 0.05em;
+      }
+
+      .hero-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(157, 74, 237, 0.6);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Section Styles */
+      section {
+        padding: 5rem 5%;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+      }
+
+      section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .section-title {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 3rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.02em;
+      }
+
+      /* About Section */
+      .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .about-text {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: var(--text-secondary);
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      .metric-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .metric-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(157, 74, 237, 0.3);
+        border-color: var(--primary);
+      }
+
+      .metric-value {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      .metric-label {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 600;
+      }
+
+      /* Dashboard Section */
+      .dashboard {
+        background: linear-gradient(180deg, var(--background) 0%, #0f1330 100%);
+      }
+
+      .dashboard-grid {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        gap: 2rem;
+      }
+
+      .chart-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+      }
+
+      .chart-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+      }
+
+      .chart-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--text);
+        letter-spacing: 0.02em;
+      }
+
+      .chart-container {
+        position: relative;
+        height: 300px;
+      }
+
+      .rating-display {
+        text-align: center;
+        padding: 2rem 0;
+      }
+
+      .rating-score {
+        font-size: 4rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .stars {
+        font-size: 2rem;
+        color: #ffd700;
+        margin: 1rem 0;
+      }
+
+      .rating-text {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+      }
+
+      /* Portfolio Section */
+      .portfolio-grid {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+
+      .portfolio-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .portfolio-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(157, 74, 237, 0.4);
+      }
+
+      .portfolio-image {
+        width: 100%;
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .portfolio-gradient {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.9;
+      }
+
+      .portfolio-icon {
+        position: relative;
+        z-index: 1;
+        font-size: 5rem;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+      }
+
+      .portfolio-content {
+        padding: 1.5rem;
+      }
+
+      .portfolio-category {
+        display: inline-block;
+        background: rgba(157, 74, 237, 0.2);
+        color: var(--primary);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .portfolio-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--text);
+      }
+
+      .portfolio-description {
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .portfolio-result {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .result-number {
+        font-size: 2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--secondary), var(--primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .result-text {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+      }
+
+      /* Testimonials Section */
+      .testimonials {
+        background: linear-gradient(180deg, var(--background) 0%, #0f1330 100%);
+        overflow: hidden;
+      }
+
+      .testimonials-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        padding: 0 5rem;
+      }
+
+      .testimonials-carousel {
+        overflow: hidden;
+        width: 100%;
+      }
+
+      .testimonial-track {
+        display: flex;
+        gap: 2rem;
+        transition: transform 0.5s ease;
+      }
+
+      .testimonial-card {
+        min-width: calc(33.333% - 1.5rem);
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(157, 74, 237, 0.3);
+        border-color: var(--primary);
+      }
+
+      .testimonial-header {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        align-items: center;
+      }
+
+      .testimonial-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 2px solid var(--primary);
+        object-fit: cover;
+      }
+
+      .testimonial-info {
+        flex: 1;
+      }
+
+      .testimonial-name {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.3rem;
+      }
+
+      .testimonial-meta {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .social-badge {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.7rem;
+        border-radius: 15px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .social-badge.vk {
+        background: rgba(70, 128, 194, 0.2);
+        color: #4680c2;
+        border: 1px solid rgba(70, 128, 194, 0.3);
+      }
+
+      .social-badge.telegram {
+        background: rgba(0, 136, 204, 0.2);
+        color: #0088cc;
+        border: 1px solid rgba(0, 136, 204, 0.3);
+      }
+
+      .social-badge.facebook {
+        background: rgba(66, 103, 178, 0.2);
+        color: #4267B2;
+        border: 1px solid rgba(66, 103, 178, 0.3);
+      }
+
+      .social-badge.instagram {
+        background: rgba(225, 48, 108, 0.2);
+        color: #E1306C;
+        border: 1px solid rgba(225, 48, 108, 0.3);
+      }
+
+      .testimonial-date {
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+      }
+
+      .testimonial-rating {
+        color: #ffd700;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        letter-spacing: 0.2em;
+      }
+
+      .testimonial-text {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--text);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        font-size: 2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .carousel-btn:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      .prev-btn {
+        left: 0;
+      }
+
+      .next-btn {
+        right: 0;
+      }
+
+      .carousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.8rem;
+        margin-top: 2rem;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+      }
+
+      .dot.active {
+        background: var(--primary);
+        width: 30px;
+        border-radius: 6px;
+      }
+
+      /* Services Section */
+      .services {
+        background: linear-gradient(180deg, #0f1330 0%, var(--background) 100%);
+      }
+
+      .services-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .service-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 2.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 320px;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px) rotate(2deg);
+        box-shadow: 0 15px 40px rgba(0, 217, 255, 0.3);
+        border-color: var(--secondary);
+      }
+
+      .service-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .service-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--text);
+      }
+
+      .service-description {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+      }
+
+      .service-price {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--secondary), var(--primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-top: auto;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .pricing-note {
+        text-align: center;
+        margin-top: 3rem;
+        padding: 2rem;
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .pricing-note p {
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .pricing-cta {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 25px rgba(157, 74, 237, 0.4);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .pricing-cta:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(157, 74, 237, 0.6);
+      }
+
+      /* Contact Section */
+      .contact {
+        background: linear-gradient(135deg, #1a0f3a 0%, var(--background) 100%);
+        text-align: center;
+        padding: 8rem 5%;
+      }
+
+      .contact-title {
+        font-size: clamp(3rem, 6vw, 5rem);
+        font-weight: 900;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .contact-text {
+        font-size: 1.3rem;
+        color: var(--text-secondary);
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .contact-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--secondary), var(--primary));
+        color: white;
+        padding: 1.5rem 4rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 40px rgba(0, 217, 255, 0.4);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .contact-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 50px rgba(0, 217, 255, 0.6);
+      }
+
+      .social-links {
+        margin-top: 3rem;
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        font-size: 1.1rem;
+      }
+
+      .social-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .social-links a:hover {
+        color: var(--secondary);
+      }
+
+      /* Mobile Menu */
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 1.8rem;
+        cursor: pointer;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .nav-menu {
+          position: fixed;
+          top: 0;
+          left: -100%;
+          width: 80%;
+          height: 100vh;
+          background: rgba(10, 14, 39, 0.98);
+          backdrop-filter: blur(20px);
+          flex-direction: column;
+          justify-content: center;
+          transition: left 0.3s ease;
+          z-index: 999;
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .mobile-menu-btn {
+          display: block;
+        }
+
+        .about-container {
+          grid-template-columns: 1fr;
+        }
+
+        .dashboard-grid,
+        .portfolio-grid,
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .metrics-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hero-main {
+          flex-direction: column-reverse;
+          gap: 2rem;
+        }
+
+        .hero-text {
+          text-align: center;
+        }
+
+        .hero-photo-container {
+          flex: 0 0 auto;
+        }
+
+        .hero-photo,
+        .hero-photo-wrapper {
+          width: 280px;
+          height: 280px;
+        }
+
+        .testimonials-container {
+          padding: 0 3rem;
+        }
+
+        .testimonial-card {
+          min-width: 100%;
+        }
+
+        .carousel-btn {
+          width: 40px;
+          height: 40px;
+          font-size: 1.5rem;
+        }
+
+        .prev-btn {
+          left: -10px;
+        }
+
+        .next-btn {
+          right: -10px;
+        }
+
+        .service-card {
+          min-height: auto;
+        }
+
+        .pricing-note {
+          margin: 2rem 1rem 0;
+          padding: 1.5rem;
+        }
+
+        .pricing-note p {
+          font-size: 1rem;
+        }
+
+        .portfolio-image {
+          height: 200px;
+        }
+
+        .portfolio-icon {
+          font-size: 4rem;
+        }
+      }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">IB</div>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="cta-btn">Get In Touch</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-circle circle-1"></div>
+            <div class="hero-circle circle-2"></div>
+            <div class="hero-circle circle-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-main">
+                <div class="hero-text">
+                    <h1 class="hero-title">Иосиф Бекк</h1>
+                    <p class="hero-subtitle">Tech Specialist &amp; AI Expert</p>
+                    <p class="hero-tagline">Превращаем сложные технологии в простые решения</p>
+                    <a href="#portfolio" class="hero-btn">Посмотреть портфолио</a>
+                </div>
+                <div class="hero-photo-container">
+                    <div class="hero-photo-wrapper">
+                        <img src="Screenshot_12.jpg" alt="Иосиф Бекк" class="hero-photo">
+                    </div>
+                    <span class="photo-subtitle">Founder &amp; Tech Specialist</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">О специалисте</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p>Технический специалист с глубокой экспертизой в области AI, автоматизации и digital-решений. Работаю с онлайн-школами, бизнесами и экспертами, внедряя искусственный интеллект в реальные бизнес-процессы.</p>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-value" data-target="104">0</span>
+                    <span class="metric-label">Клиентов</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value" data-target="152">0</span>
+                    <span class="metric-label">Проектов</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value" data-target="3">0</span>
+                    <span class="metric-label">Лет опыта</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value" data-target="98">0</span>
+                    <span class="metric-label">Удовлетворенность %</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value" data-target="2840">0</span>
+                    <span class="metric-label">Часов проектов</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-value" data-target="2">0</span>
+                    <span class="metric-label">Время отклика (ч)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <h2 class="section-title">3 ГОДА УСПЕХА В ЦИФРАХ</h2>
+        <div class="dashboard-grid">
+            <!-- Clients by Year -->
+            <div class="chart-card">
+                <h3 class="chart-title">Клиенты по годам</h3>
+                <div class="chart-container">
+                    <canvas id="clientsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Projects by Type -->
+            <div class="chart-card">
+                <h3 class="chart-title">Проекты по типам</h3>
+                <div class="chart-container">
+                    <canvas id="projectsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Average Budget -->
+            <div class="chart-card">
+                <h3 class="chart-title">Средний бюджет проектов</h3>
+                <div class="chart-container">
+                    <canvas id="budgetChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Satisfaction Rating -->
+            <div class="chart-card">
+                <h3 class="chart-title">Удовлетворенность клиентов</h3>
+                <div class="rating-display">
+                    <div class="rating-score">4.9</div>
+                    <div class="stars">★★★★★</div>
+                    <div class="rating-text">98% рекомендаций</div>
+                </div>
+            </div>
+
+            <!-- Monthly Projects -->
+            <div class="chart-card">
+                <h3 class="chart-title">Динамика проектов в месяц (2024)</h3>
+                <div class="chart-container">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Regions -->
+            <div class="chart-card">
+                <h3 class="chart-title">Страны/регионы клиентов</h3>
+                <div class="chart-container">
+                    <canvas id="regionsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <h2 class="section-title">Портфолио</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <div class="portfolio-image">
+                    <div class="portfolio-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <span class="portfolio-icon">🎓</span>
+                </div>
+                <div class="portfolio-content">
+                    <span class="portfolio-category">AI</span>
+                    <h3 class="portfolio-title">AI-School Automation</h3>
+                    <p class="portfolio-description">Комплексная автоматизация онлайн-школы на GetCourse с AI-интеграциями</p>
+                    <div class="portfolio-result">
+                        <span class="result-number">+35%</span>
+                        <span class="result-text">Рост вовлеченности</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="portfolio-image">
+                    <div class="portfolio-gradient" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <span class="portfolio-icon">📸</span>
+                </div>
+                <div class="portfolio-content">
+                    <span class="portfolio-category">AI</span>
+                    <h3 class="portfolio-title">NeuroPhoto Suite</h3>
+                    <p class="portfolio-description">Система создания AI-портретов с обученными LoRA-моделями</p>
+                    <div class="portfolio-result">
+                        <span class="result-number">+120</span>
+                        <span class="result-text">клиентов привлечено</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="portfolio-image">
+                    <div class="portfolio-gradient" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <span class="portfolio-icon">🤖</span>
+                </div>
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Automation</span>
+                    <h3 class="portfolio-title">TeleBot Revolution</h3>
+                    <p class="portfolio-description">Интеллектуальные Telegram-боты для лидогенерации</p>
+                    <div class="portfolio-result">
+                        <span class="result-number">x3</span>
+                        <span class="result-text">увеличение лидов</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="portfolio-image">
+                    <div class="portfolio-gradient" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                    <span class="portfolio-icon">📊</span>
+                </div>
+                <div class="portfolio-content">
+                    <span class="portfolio-category">AI</span>
+                    <h3 class="portfolio-title">CRM Intelligence</h3>
+                    <p class="portfolio-description">AI-агент для автоматизации рутинных CRM-операций</p>
+                    <div class="portfolio-result">
+                        <span class="result-number">80%</span>
+                        <span class="result-text">автоматизации задач</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="portfolio-image">
+                    <div class="portfolio-gradient" style="background: linear-gradient(135deg, #ffd89b 0%, #ff6b9d 100%);"></div>
+                    <span class="portfolio-icon">🚀</span>
+                </div>
+                <div class="portfolio-content">
+                    <span class="portfolio-category">SMM</span>
+                    <h3 class="portfolio-title">SMM Rocket</h3>
+                    <p class="portfolio-description">AI-генерация контента для социальных сетей</p>
+                    <div class="portfolio-result">
+                        <span class="result-number">+70%</span>
+                        <span class="result-text">скорость создания</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="portfolio-image">
+                    <div class="portfolio-gradient" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"></div>
+                    <span class="portfolio-icon">🎨</span>
+                </div>
+                <div class="portfolio-content">
+                    <span class="portfolio-category">Design</span>
+                    <h3 class="portfolio-title">UI/UX Masterclass</h3>
+                    <p class="portfolio-description">Полная дизайн-система и компонентная библиотека</p>
+                    <div class="portfolio-result">
+                        <span class="result-number">45+</span>
+                        <span class="result-text">проектов выполнено</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <h2 class="section-title">ЧТО ГОВОРЯТ О НАС</h2>
+        <div class="testimonials-container">
+            <button class="carousel-btn prev-btn" id="prevBtn">‹</button>
+            <div class="testimonials-carousel">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://i.pravatar.cc/150?img=1" alt="Александр П." class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h4 class="testimonial-name">Александр П.</h4>
+                                <div class="testimonial-meta">
+                                    <span class="social-badge vk">📘 VK</span>
+                                    <span class="testimonial-date">2 недели назад</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">Иосиф - это просто волшебник! За неделю внедрил AI в наш CRM, теперь всё работает автоматически. Очень доволен результатом!</p>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://i.pravatar.cc/150?img=47" alt="Мария К." class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h4 class="testimonial-name">Мария К.</h4>
+                                <div class="testimonial-meta">
+                                    <span class="social-badge telegram">✈️ Telegram</span>
+                                    <span class="testimonial-date">1 неделю назад</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">Спасибо за работу! Резко выросли лиды через Telegram бота. Сейчас получаем в 3 раза больше заявок. Очень благодарна!</p>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://i.pravatar.cc/150?img=12" alt="Сергей В." class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h4 class="testimonial-name">Сергей В.</h4>
+                                <div class="testimonial-meta">
+                                    <span class="social-badge facebook">f Facebook</span>
+                                    <span class="testimonial-date">3 недели назад</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">Профессионал своего дела. Создал mockup для нашего приложения, результат превзошёл все ожидания. Буду приглашать на другие проекты!</p>
+                    </div>
+
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://i.pravatar.cc/150?img=31" alt="Елена Р." class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h4 class="testimonial-name">Елена Р.</h4>
+                                <div class="testimonial-meta">
+                                    <span class="social-badge instagram">📷 Instagram</span>
+                                    <span class="testimonial-date">4 недели назад</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">Настроил GetCourse и все интеграции за 3 дня. Раньше это занимало месяц! Плюс обучил команду. 🔥 Рекомендую всем!</p>
+                    </div>
+
+                    <!-- Testimonial 5 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://i.pravatar.cc/150?img=5" alt="Павел Л." class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h4 class="testimonial-name">Павел Л.</h4>
+                                <div class="testimonial-meta">
+                                    <span class="social-badge vk">📘 VK</span>
+                                    <span class="testimonial-date">Месяц назад</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">Лучший специалист, которого я встречал в своей практике. Работает быстро, качественно и очень внимательно к деталям.</p>
+                    </div>
+
+                    <!-- Testimonial 6 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://i.pravatar.cc/150?img=25" alt="Татьяна Ш." class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h4 class="testimonial-name">Татьяна Ш.</h4>
+                                <div class="testimonial-meta">
+                                    <span class="social-badge telegram">✈️ Telegram</span>
+                                    <span class="testimonial-date">5 недель назад</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">Обучил нашу команду работать с AI-инструментами. Теперь все в восторге! Знания остались, и мы работаем эффективнее.</p>
+                    </div>
+
+                    <!-- Testimonial 7 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://i.pravatar.cc/150?img=8" alt="Иван М." class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h4 class="testimonial-name">Иван М.</h4>
+                                <div class="testimonial-meta">
+                                    <span class="social-badge facebook">f Facebook</span>
+                                    <span class="testimonial-date">6 недель назад</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">Стоимость справедливая, результаты выше всяких похвал. Буду обращаться снова! Спасибо за профессионализм!</p>
+                    </div>
+
+                    <!-- Testimonial 8 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://i.pravatar.cc/150?img=40" alt="Виктория Г." class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h4 class="testimonial-name">Виктория Г.</h4>
+                                <div class="testimonial-meta">
+                                    <span class="social-badge instagram">📷 Instagram</span>
+                                    <span class="testimonial-date">2 месяца назад</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-rating">★★★★★</div>
+                        <p class="testimonial-text">Помог мне запустить первый AI-проект. Очень терпеливый наставник, всё объяснил просто и понятно. Спасибо!</p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn next-btn" id="nextBtn">›</button>
+        </div>
+        <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title">Услуги</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">🤖</span>
+                    <h3 class="service-title">AI &amp; Machine Learning</h3>
+                    <p class="service-description">Внедрение нейросетей и AI-решений в ваши процессы</p>
+                </div>
+                <div class="service-price">от 15 000₽</div>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">🎨</span>
+                    <h3 class="service-title">UI/UX Design</h3>
+                    <p class="service-description">Создание красивых и функциональных интерфейсов</p>
+                </div>
+                <div class="service-price">от 12 000₽</div>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">⚙️</span>
+                    <h3 class="service-title">Web Automation</h3>
+                    <p class="service-description">Автоматизация бизнес-процессов через веб-интеграции</p>
+                </div>
+                <div class="service-price">от 10 000₽</div>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">💬</span>
+                    <h3 class="service-title">Telegram Bots</h3>
+                    <p class="service-description">Разработка умных чат-ботов для Telegram</p>
+                </div>
+                <div class="service-price">от 8 000₽</div>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">📱</span>
+                    <h3 class="service-title">SMM Strategy</h3>
+                    <p class="service-description">Комплексная стратегия продвижения в социальных сетях</p>
+                </div>
+                <div class="service-price">от 6 000₽</div>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">🔗</span>
+                    <h3 class="service-title">CRM Integration</h3>
+                    <p class="service-description">Интеграция и оптимизация CRM-систем</p>
+                </div>
+                <div class="service-price">от 10 000₽</div>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">🎬</span>
+                    <h3 class="service-title">Монтаж Reels/Shorts</h3>
+                    <p class="service-description">Профессиональный монтаж и обработка видеоконтента</p>
+                </div>
+                <div class="service-price">от 8 000₽</div>
+            </div>
+        </div>
+        
+        <div class="pricing-note">
+            <p>💡 Стоимость может варьироваться в зависимости от сложности проекта</p>
+            <a href="https://t.me/iosbeck" target="_blank" class="pricing-cta">Получить консультацию</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="contact-title">ГОТОВЫ НАЧАТЬ?</h2>
+        <p class="contact-text">Свяжитесь со мной, чтобы обсудить ваш проект и узнать, как AI и автоматизация могут вывести ваш бизнес на новый уровень</p>
+        <a href="https://t.me/iosbeck" target="_blank" class="contact-btn">Связаться в Telegram</a>
+        <div class="social-links">
+            <a href="https://t.me/iosbeck" target="_blank">Telegram</a>
+            <a href="mailto:iosbeck@example.com">Email</a>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
